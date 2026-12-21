@@ -1,6 +1,6 @@
 # STHet-MoE
 
-Spatio-Temporal Heterogeneity-Aware Mixture-of-Experts for Marine Chlorophyll-a Forecasting
+STHet-MoE: A Spatio-Temporal Heterogeneity-Aware Mixture-of-Experts Framework for Marine Chlorophyll-a Forecasting
 
 Core implementation for STHet-MoE, a spatio-temporal heterogeneity-aware mixture-of-experts framework for accurate and node-balanced environmental forecasting across multi-order-of-magnitude concentration regimes.
 
