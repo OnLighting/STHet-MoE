@@ -1,10 +1,10 @@
 # STHet-MoE
 
-Spatio-Temporal Heterogeneity-Aware Mixture-of-Experts for Satellite-Derived Marine Chlorophyll-a Forecasting
+Spatio-Temporal Heterogeneity-Aware Mixture-of-Experts for Marine Chlorophyll-a Forecasting
 
-Core implementation for the paper code of STHet-MoE, a heterogeneous mixture-of-experts model for node-balanced spatio-temporal forecasting on ocean chlorophyll concentration data.
+Core implementation for STHet-MoE, a spatio-temporal heterogeneity-aware mixture-of-experts framework for accurate and node-balanced environmental forecasting across multi-order-of-magnitude concentration regimes.
 
-The repository keeps only the source code needed for model definition, training, evaluation, and ablation runs. Datasets, checkpoints, logs, prediction archives, and generated figures are intentionally excluded.
+This repository contains the source code and processed regional datasets needed for model definition, training, evaluation, and ablation runs. Checkpoints, logs, prediction archives, and generated figures are excluded.
 
 ## Repository Structure
 
@@ -15,6 +15,8 @@ STHet-MoE/
 |-- eval_horizon_metrics.py    # Per-horizon metric computation from saved predictions
 |-- test_model.py              # Lightweight model instantiation smoke test
 |-- requirements.txt           # Python dependencies
+|-- LICENSE                    # MIT License
+|-- data/                      # Processed Bohai Sea and South China Sea datasets
 |-- models/
 |   |-- sthet_gcn.py           # Spatio-temporal heterogeneity-aware graph convolution
 |   |-- tcn.py                 # Multi-scale temporal convolution
@@ -38,7 +40,7 @@ For GPU training, install a PyTorch build that matches your CUDA version before 
 
 ## Data Preparation
 
-Data files are not included in this repository. Put them under `data/` with the following layout:
+The processed regional datasets derived from NOAA CoastWatch ERDDAP (`noaacwNPPN20S3ASCIDINEOFDaily`) are included under `data/` with the following layout:
 
 ```text
 data/
@@ -64,20 +66,23 @@ python test_model.py
 
 ## Training
 
-Train on the Bohai dataset:
+Train on the Bohai Sea dataset:
 
 ```bash
 python train.py \
   --dataset bohai \
+  --graph_mode fused \
   --input_len 30 \
   --output_len 15 \
-  --batch_size 64 \
-  --epochs 500 \
-  --lr 0.003 \
-  --num_experts 14 \
-  --hidden_dim 64 \
+  --batch_size 32 \
+  --epochs 200 \
+  --early_stop_patience 20 \
+  --lr 0.001 \
+  --num_experts 6 \
+  --knn_k 12 \
+  --hidden_dim 128 \
   --num_layers 4 \
-  --lambda_fair 0.5
+  --lambda_fair 0.75
 ```
 
 Train on the South China Sea dataset:
@@ -85,13 +90,16 @@ Train on the South China Sea dataset:
 ```bash
 python train.py \
   --dataset nanhai \
+  --graph_mode fused \
   --input_len 30 \
   --output_len 15 \
-  --batch_size 64 \
-  --epochs 500 \
-  --lr 0.003 \
+  --batch_size 32 \
+  --epochs 200 \
+  --early_stop_patience 20 \
+  --lr 0.001 \
   --num_experts 14 \
-  --hidden_dim 64 \
+  --knn_k 8 \
+  --hidden_dim 128 \
   --num_layers 4 \
   --lambda_fair 0.5
 ```
@@ -137,4 +145,4 @@ If you use this code, please cite the corresponding paper. The BibTeX entry can 
 
 ## License
 
-No license file is included yet. Add a license before distributing the code for reuse outside the intended research release.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
